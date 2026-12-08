@@ -1,0 +1,18 @@
+{
+  "name": "elemental-dungeon-survivors-3d",
+  "version": "1.0.0",
+  "description": "Elemental Dungeon Survivors 3D packaged for Capacitor / Android APK via GitHub Actions",
+  "scripts": {
+    "cap:init": "npx cap init \"Elemental Dungeon Survivors 3D\" \"com.elizeu.elementaldungeonsurvivors\" --web-dir=www",
+    "cap:add:android": "npx cap add android",
+    "cap:sync": "npx cap sync android",
+    "cap:open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/android": "^6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.1.2"
+  }
+}

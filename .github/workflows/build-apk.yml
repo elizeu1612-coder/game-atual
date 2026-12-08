@@ -1,0 +1,56 @@
+name: Gerar APK Android
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Entrar na pasta do projeto
+        working-directory: elemental-dungeon-survivors-apk-projeto
+        run: echo "Projeto encontrado"
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Instalar dependências
+        working-directory: elemental-dungeon-survivors-apk-projeto
+        run: npm install
+
+      - name: Criar projeto Android
+        working-directory: elemental-dungeon-survivors-apk-projeto
+        run: npx cap add android
+
+      - name: Sincronizar jogo
+        working-directory: elemental-dungeon-survivors-apk-projeto
+        run: npx cap sync android
+
+      - name: Gerar APK
+        working-directory: elemental-dungeon-survivors-apk-projeto
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: elemental-dungeon-survivors-apk
+          path: elemental-dungeon-survivors-apk-projeto/android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
